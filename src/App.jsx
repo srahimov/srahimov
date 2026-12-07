@@ -9,7 +9,7 @@ import {
   MailIcon,
   ScopeIcon,
 } from './components/Icons'
-import { profile, projects, skills, stack } from './data'
+import { certification, profile, projects, skills, stack } from './data'
 import SkillGraph from './components/SkillGraph'
 import MultimodalRag from './pages/MultimodalRag'
 import MultimodalSubagentRag from './pages/MultimodalSubagentRag'
@@ -74,17 +74,41 @@ function Hero() {
     <section className="hero" id="top">
       <NeuralBackground />
       <div className="container hero-inner">
-        <p className="eyebrow">
-          <span className="pulse" /> {profile.role}
-        </p>
-        <h1 className="hero-title">
-          Hi, I'm <span className="gradient-text">{profile.name}</span>
-          <br />I build intelligent agents.
-        </h1>
-        <p className="hero-sub">{profile.tagline}</p>
-        <a href="#projects" className="cta">
-          My Projects <ArrowIcon className="cta-icon" />
-        </a>
+        <div className="hero-split">
+          <div className="hero-copy">
+            <p className="eyebrow">
+              <span className="pulse" /> {profile.role}
+            </p>
+            <h1 className="hero-title">
+              Hi, I'm <span className="gradient-text">{profile.name}</span>
+              <br />I build intelligent agents.
+            </h1>
+            <p className="hero-sub">{profile.tagline}</p>
+            <a href="#projects" className="cta">
+              My Projects <ArrowIcon className="cta-icon" />
+            </a>
+          </div>
+
+          <a href={certification.url} target="_blank" rel="noopener noreferrer" className="cert-card">
+            <span className="cert-frame">
+              <img
+                src={certification.certificateImage}
+                alt={`${certification.name} certificate`}
+                className="cert-image"
+                width="600"
+                height="464"
+              />
+              <img src={certification.badgeImage} alt="" className="cert-badge" width="200" height="200" />
+            </span>
+            <span className="cert-meta">
+              <span className="cert-label mono">{certification.short} · Certified</span>
+              <span className="cert-name">{certification.name}</span>
+              <span className="cert-verify">
+                Verify credential <ArrowIcon />
+              </span>
+            </span>
+          </a>
+        </div>
 
         <div className="stack-row">
           {stack.map((s) => {

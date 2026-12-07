@@ -10,6 +10,15 @@ export const profile = {
   email: '', // add a public contact email to show a mail button
 }
 
+export const certification = {
+  name: 'LangChain Certified Agent Engineer',
+  short: 'LCAE',
+  issuer: 'LangChain',
+  certificateImage: 'https://api.accredible.com/v1/frontend/credential_website_embed_image/certificate/202921051',
+  badgeImage: 'https://api.accredible.com/v1/frontend/credential_website_embed_image/badge/202921051',
+  url: 'https://certs.langchain.com/fdf75836-ddce-4b20-94a3-2a779dbf8579',
+}
+
 // Second row on the home page.
 export const stack = [
   {
