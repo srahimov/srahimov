@@ -19,28 +19,59 @@ export const certification = {
   url: 'https://certs.langchain.com/fdf75836-ddce-4b20-94a3-2a779dbf8579',
 }
 
-// Second row on the home page.
+// Second row on the home page: the agent lifecycle, from build to monitor.
 export const stack = [
   {
-    key: 'langchain',
-    name: 'LangChain',
+    key: 'build',
     label: 'Build',
-    blurb: 'Composable chains, tools and retrieval (RAG) that connect LLMs to real data and APIs.',
-    url: 'https://www.langchain.com/langchain',
+    items: ['LangChain', 'LangGraph', 'Deep Agents'],
+    blurb:
+      'Assemble agents from a model, tools and middleware with LangChain, orchestrate custom workflows with LangGraph, and reach for Deep Agents when the work is long-running.',
+    points: [
+      'Provider-agnostic models and middleware',
+      'Stateful graphs with durable execution and human-in-the-loop',
+      'Planning, subagents, virtual filesystem and memory',
+    ],
+    url: 'https://docs.langchain.com/oss/python/deepagents/overview',
   },
   {
-    key: 'langgraph',
-    name: 'LangGraph',
-    label: 'Orchestrate',
-    blurb: 'Stateful, multi-agent graphs with cycles, memory and human-in-the-loop control.',
-    url: 'https://www.langchain.com/langgraph',
+    key: 'test',
+    label: 'Test',
+    items: ['LangSmith', 'Datasets', 'Experiments', 'Evaluators'],
+    blurb:
+      'Turn curated cases and real production traces into datasets, run every agent version as an experiment, and compare the scores side by side.',
+    points: [
+      'LLM-as-judge, code, human and pairwise evaluators',
+      'Offline evals before release, online evals in production',
+      'Regression testing and backtesting',
+    ],
+    url: 'https://docs.langchain.com/langsmith/evaluation',
   },
   {
-    key: 'langsmith',
-    name: 'LangSmith',
-    label: 'Observe',
-    blurb: 'Tracing, datasets and evaluations to debug, measure and improve every run.',
-    url: 'https://www.langchain.com/langsmith',
+    key: 'deploy',
+    label: 'Deploy',
+    items: ['LangSmith', 'Agent Server', 'Google ADK', 'Microsoft AutoGen', 'AWS Strands Agents'],
+    blurb:
+      'Ship agents as durable, streaming APIs on Agent Server — a framework-agnostic runtime that also hosts agents built with other SDKs.',
+    points: [
+      'Threads, runs, persistence and human-in-the-loop',
+      'Cron jobs, webhooks, MCP and A2A endpoints',
+      'Managed cloud, hybrid or self-hosted',
+    ],
+    url: 'https://docs.langchain.com/langsmith/agent-server',
+  },
+  {
+    key: 'monitor',
+    label: 'Monitor',
+    items: ['LangSmith', 'Trace', 'Debug', 'Observe'],
+    blurb:
+      'Trace every step an agent takes in production, debug failures from runs and threads, and keep watch on quality as traffic grows.',
+    points: [
+      'Dashboards for latency, errors, tokens and cost',
+      'Automation rules, webhooks and online evaluations',
+      'Annotation queues for human feedback',
+    ],
+    url: 'https://docs.langchain.com/langsmith/observability',
   },
 ]
 

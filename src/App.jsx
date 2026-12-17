@@ -3,18 +3,19 @@ import NeuralBackground from './components/NeuralBackground'
 import {
   ArrowIcon,
   ChainIcon,
+  FlaskIcon,
   GithubIcon,
-  GraphIcon,
   LinkedinIcon,
   MailIcon,
-  ScopeIcon,
+  PulseIcon,
+  RocketIcon,
 } from './components/Icons'
 import { certification, profile, projects, skills, stack } from './data'
 import SkillGraph from './components/SkillGraph'
 import MultimodalRag from './pages/MultimodalRag'
 import MultimodalSubagentRag from './pages/MultimodalSubagentRag'
 
-const stackIcons = { langchain: ChainIcon, langgraph: GraphIcon, langsmith: ScopeIcon }
+const stackIcons = { build: ChainIcon, test: FlaskIcon, deploy: RocketIcon, monitor: PulseIcon }
 
 const navLinks = [
   { href: '/#projects', label: 'Projects' },
@@ -81,7 +82,7 @@ function Hero() {
             </p>
             <h1 className="hero-title">
               Hi, I'm <span className="gradient-text">{profile.name}</span>
-              <br />I build intelligent agents.
+              <br />I build and evaluate intelligent agents.
             </h1>
             <p className="hero-sub">{profile.tagline}</p>
             <a href="#projects" className="cta">
@@ -111,16 +112,33 @@ function Hero() {
         </div>
 
         <div className="stack-row">
-          {stack.map((s) => {
+          {stack.map((s, i) => {
             const Icon = stackIcons[s.key]
             return (
-              <a key={s.key} href={s.url} target="_blank" rel="noreferrer" className="stack-card">
-                <span className="stack-icon">
-                  <Icon />
+              <a key={s.key} href={s.url} target="_blank" rel="noopener noreferrer" className="stack-card">
+                <span className="stack-head">
+                  <span className="stack-icon">
+                    <Icon />
+                  </span>
+                  <span className="stack-step mono">0{i + 1}</span>
                 </span>
-                <span className="stack-label">{s.label}</span>
-                <span className="stack-name">{s.name}</span>
+                <span className="stack-name">{s.label}</span>
+                <span className="stack-items">
+                  {s.items.map((item) => (
+                    <span key={item} className="stack-chip">
+                      {item}
+                    </span>
+                  ))}
+                </span>
                 <span className="stack-blurb">{s.blurb}</span>
+                <span className="stack-points">
+                  {s.points.map((pt) => (
+                    <span key={pt}>{pt}</span>
+                  ))}
+                </span>
+                <span className="stack-more">
+                  Read the docs <ArrowIcon />
+                </span>
               </a>
             )
           })}
@@ -141,7 +159,7 @@ function SectionTitle({ index, title, kicker }) {
 }
 
 function Projects() {
-  const filters = ['All', ...stack.map((s) => s.name)]
+  const filters = ['All', 'LangChain', 'LangGraph', 'LangSmith']
   const [active, setActive] = useState('All')
   const shown = active === 'All' ? projects : projects.filter((p) => p.tech.includes(active))
 

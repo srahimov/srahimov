@@ -14,23 +14,6 @@ export const ChainIcon = (p) => (
   </svg>
 )
 
-export const GraphIcon = (p) => (
-  <svg viewBox="0 0 24 24" {...base} {...p}>
-    <circle cx="5" cy="6" r="2.2" />
-    <circle cx="19" cy="6" r="2.2" />
-    <circle cx="12" cy="18" r="2.2" />
-    <path d="M7.2 6h9.6M6.1 8l4.8 8M17.9 8l-4.8 8" />
-  </svg>
-)
-
-export const ScopeIcon = (p) => (
-  <svg viewBox="0 0 24 24" {...base} {...p}>
-    <circle cx="10.5" cy="10.5" r="6" />
-    <path d="M15 15l5.5 5.5" />
-    <path d="M7.5 11.5l2-2 1.5 1.5 2.5-2.5" />
-  </svg>
-)
-
 export const ArrowIcon = (p) => (
   <svg viewBox="0 0 24 24" {...base} {...p}>
     <path d="M5 12h14M13 6l6 6-6 6" />
@@ -53,5 +36,28 @@ export const MailIcon = (p) => (
   <svg viewBox="0 0 24 24" {...base} {...p}>
     <rect x="3" y="5" width="18" height="14" rx="2" />
     <path d="M3 7l9 6 9-6" />
+  </svg>
+)
+
+export const FlaskIcon = (p) => (
+  <svg viewBox="0 0 24 24" {...base} {...p}>
+    <path d="M9 3h6M10 3v6.5L4.6 18.2A1.8 1.8 0 0 0 6.1 21h11.8a1.8 1.8 0 0 0 1.5-2.8L14 9.5V3" />
+    <path d="M7.5 15h9" />
+  </svg>
+)
+
+export const RocketIcon = (p) => (
+  <svg viewBox="0 0 24 24" {...base} {...p}>
+    <path d="M12 15l-3-3c1.2-4.6 4.4-8 9.5-8.5.2 0 .4.2.4.4C18.5 9 15.1 12.3 12 15z" />
+    <path d="M9 12H5.5L8 8.5h4M12 15v3.5L15.5 16v-4" />
+    <path d="M6.5 16.5C5 17 4.5 19.5 4.5 19.5S7 19 7.5 17.5" />
+  </svg>
+)
+
+export const PulseIcon = (p) => (
+  <svg viewBox="0 0 24 24" {...base} {...p}>
+    <rect x="3" y="4" width="18" height="14" rx="2" />
+    <path d="M6.5 12h2.5l1.5-3 2.5 6 1.5-3h3" />
+    <path d="M9 21h6" />
   </svg>
 )
